@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="theme-color" content="#ffffff">
+    
+    <!-- Application Meta -->
+    <meta name="application-name" content="AdminTemplate">
+    <meta name="description" content="Comprehensive administrative interface for Unified API system - Invoice processing, digital signatures, and certificate management">
+    <meta name="keywords" content="admin, dashboard, invoice, certificate, digital signature, TTN, ANCE SEAL">
+    <meta name="author" content="IconeSign API">
+    
+    <!-- Security Headers -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; img-src 'self' data: https:;">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+    
+    <!-- PWA Configuration -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="AdminTemplate">
+    
+    <title>AdminTemplate - Unified API Management Dashboard</title>
+    
+    <!-- Prevent caching of this page -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    
+    <!-- CSS Files -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Core Layout Styles -->
+    <link rel="stylesheet" href="/api/v1/admin/css/admin-layout.css">
+    <link rel="stylesheet" href="/api/v1/admin/css/dashboard.css">
+    <link rel="stylesheet" href="/api/v1/admin/css/components.css">
+    
+    <!-- Module-specific Styles -->
+    <link rel="stylesheet" href="/api/v1/admin/css/user-management.css">
+    <link rel="stylesheet" href="/api/v1/admin/css/certificate-management.css">
+    <link rel="stylesheet" href="/api/v1/admin/css/workflow-management.css">
+    <link rel="stylesheet" href="/api/v1/admin/css/operation-logs.css">
+    <link rel="stylesheet" href="/api/v1/admin/css/system-monitoring.css">
+    <link rel="stylesheet" href="/api/v1/admin/css/analytics.css">
+    
+    <!-- Component Styles -->
+    <link rel="stylesheet" href="/api/v1/admin/css/data-table.css">
+    <link rel="stylesheet" href="/api/v1/admin/css/modals.css">
+    <link rel="stylesheet" href="/api/v1/admin/css/forms.css">
+    <link rel="stylesheet" href="/api/v1/admin/css/progress-tracker.css">
+    <link rel="stylesheet" href="/api/v1/admin/css/notifications.css">
+    
+    <!-- Utility Styles -->
+    <link rel="stylesheet" href="/api/v1/admin/css/responsive.css">
+    <link rel="stylesheet" href="/api/v1/admin/css/animations.css">
+    <link rel="stylesheet" href="/api/v1/admin/css/themes.css">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Main Layout Container -->
+    <div id="admin-layout" class="admin-layout">
+        <!-- Sidebar -->
+        <nav id="sidebar" class="sidebar">
+            <!-- Sidebar content will be loaded here -->
+        </nav>
+
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <!-- Header -->
+            <header id="header" class="header">
+                <!-- Header content will be loaded here -->
+            </header>
+
+            <!-- Breadcrumbs -->
+            <nav id="breadcrumbs" class="breadcrumbs">
+                <!-- Breadcrumbs will be loaded here -->
+            </nav>
+
+            <!-- Page Content -->
+            <main id="page-content" class="page-content">
+                <!-- Dashboard content will be loaded here -->
+            </main>
+        </div>
+    </div>
+
+    <!-- Modals Container -->
+    <div id="modals-container">
+        <!-- User Detail Modal -->
+        <div id="user-detail-modal" class="modal fade" tabindex="-1"></div>
+        
+        <!-- Certificate Detail Modal -->
+        <div id="certificate-detail-modal" class="modal fade" tabindex="-1"></div>
+        
+        <!-- Certificate Validation Modal -->
+        <div id="certificate-validation-modal" class="modal fade" tabindex="-1"></div>
+        
+        <!-- Operation Log Modal -->
+        <div id="operation-log-modal" class="modal fade" tabindex="-1"></div>
+        
+        <!-- Progress Modal -->
+        <div id="progress-modal" class="modal fade" tabindex="-1"></div>
+        
+        <!-- Validation Report Modal -->
+        <div id="validation-report-modal" class="modal fade" tabindex="-1"></div>
+        
+        <!-- Confirm Dialog -->
+        <div id="confirm-dialog" class="modal fade" tabindex="-1"></div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="spinner"></div>
+        <div class="loading-message">Loading dashboard...</div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1055;"></div>
+
+    <!-- Notification Container -->
+    <div id="notification-container" class="notification-container"></div>
+
+    <!-- Progress Tracker Container -->
+    <div id="progress-tracker-container" class="progress-tracker-container"></div>
+
+    <!-- Error Container -->
+    <div id="error-container" class="error-container hidden">
+        <div class="error-content">
+            <i class="fas fa-exclamation-triangle"></i>
+            <h3>Error Loading Dashboard</h3>
+            <p id="error-message">Unable to load the dashboard. Please try refreshing the page.</p>
+            <button onclick="window.location.reload()" class="btn btn-primary">Refresh Page</button>
+        </div>
+    </div>
+
+    <!-- File Upload Drop Zone -->
+    <div id="file-drop-zone" class="file-drop-zone hidden">
+        <div class="drop-zone-content">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <p>Drop files here to upload</p>
+        </div>
+    </div>
+
+    <!-- Quick Actions Floating Button -->
+    <div id="quick-actions" class="quick-actions">
+        <button class="btn btn-primary btn-floating" id="quick-actions-btn">
+            <i class="fas fa-plus"></i>
+        </button>
+        <div class="quick-actions-menu hidden">
+            <a href="#" class="quick-action" data-action="create-user">
+                <i class="fas fa-user-plus"></i> Add User
+            </a>
+            <a href="#" class="quick-action" data-action="upload-certificate">
+                <i class="fas fa-certificate"></i> Upload Certificate
+            </a>
+            <a href="#" class="quick-action" data-action="start-workflow">
+                <i class="fas fa-play"></i> Start Workflow
+            </a>
+        </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script>
+        // Handle script loading errors and track resource loading
+        (function() {
+            let resourcesLoaded = 0;
+            const totalResources = document.getElementsByTagName('script').length + 
+                                 document.getElementsByTagName('link').length - 1; // Exclude this inline script
+
+            function hideLoadingIfComplete() {
+                resourcesLoaded++;
+                if (resourcesLoaded >= totalResources) {
+                    // All resources loaded, let the app handle the loading overlay
+                    console.log('All resources loaded successfully');
+                }
+            }
+
+            // Handle script loading errors
+            window.addEventListener('error', function(e) {
+                if (e.target.tagName === 'SCRIPT' || e.target.tagName === 'LINK') {
+                    document.getElementById('loading-overlay').classList.add('hidden');
+                    document.getElementById('error-container').classList.remove('hidden');
+                    document.getElementById('error-message').textContent = 
+                        'Failed to load required resources. Please check your connection and try again.';
+                }
+            }, true);
+
+            // Track successful resource loads
+            document.querySelectorAll('script[src], link[rel="stylesheet"]').forEach(function(element) {
+                element.onload = hideLoadingIfComplete;
+            });
+        })();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Core Configuration and Utilities -->
+    <script src="/api/v1/admin/js/config/api-config.js?v=2.0"></script>
+    <script src="/api/v1/admin/js/utils/http-client.js?v=2.0"></script>
+    <script src="/api/v1/admin/js/utils/auth-manager.js?v=2.0"></script>
+    <script src="/api/v1/admin/js/utils/ui-utils.js?v=2.0"></script>
+    <script src="/api/v1/admin/js/utils/validation-utils.js?v=2.0"></script>
+    <script src="/api/v1/admin/js/utils/file-utils.js?v=2.0"></script>
+    
+    <!-- Layout and Navigation Components -->
+    <script src="/api/v1/admin/js/components/layout-manager.js?v=2.0"></script>
+    <script src="/api/v1/admin/js/components/data-table.js?v=2.0"></script>
+    <script src="/api/v1/admin/js/components/modal-manager.js?v=2.0"></script>
+    <script src="/api/v1/admin/js/components/progress-tracker.js?v=2.0"></script>
+    <script src="/api/v1/admin/js/components/notification-manager.js?v=2.0"></script>
+    
+    <!-- Core Modules -->
+    <script src="/api/v1/admin/js/modules/dashboard.js?v=2.0"></script>
+    <script src="/api/v1/admin/js/modules/user-management.js?v=2.0"></script>
+    <script src="/api/v1/admin/js/modules/certificate-management.js?v=2.0"></script>
+    <script src="/api/v1/admin/js/modules/workflow-management.js?v=2.0"></script>
+    <script src="/api/v1/admin/js/modules/ttn-operations.js?v=2.0"></script>
+    <script src="/api/v1/admin/js/modules/operation-logs.js?v=2.0"></script>
+    <script src="/api/v1/admin/js/modules/system-monitoring.js?v=2.0"></script>
+    <script src="/api/v1/admin/js/modules/analytics.js?v=2.0"></script>
+    
+    <!-- Main Application -->
+    <script src="/api/v1/admin/js/app.js?v=2.0"></script>
+</body>
+</html>
